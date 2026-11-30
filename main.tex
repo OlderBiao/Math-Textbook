@@ -1,6 +1,121 @@
 % !TEX program = xelatex
-\documentclass[UTF8, 12pt]{ctexbook}
+\documentclass[UTF8, 12pt, fontset=none]{ctexbook}
+
+% ==========================================
+% 1. 字体设置区
+% ==========================================
+\usepackage{fontspec}
+
+% 设置正文为思源宋体（加入 AutoFakeSlant 生成伪斜体）
+\setCJKmainfont{SourceHanSerifSC-Regular.otf}[
+    BoldFont={SourceHanSerifSC-Bold.otf},
+    ItalicFont={SourceHanSerifSC-Regular.otf}, % 将斜体指向常规文件
+    AutoFakeSlant=0.2                          % 自动伪倾斜 0.2 度
+]
+
+% 设置无衬线字体为思源黑体
+\setCJKsansfont{SourceHanSansSC-Regular.otf}[
+    BoldFont={SourceHanSansSC-Bold.otf}
+]
+% 定制章节标题格式，强制使用思源黑体 (\sffamily)
+\ctexset{
+    chapter = {
+        format = \huge\bfseries\sffamily,
+        name = {第,章},
+        number = \arabic{chapter},
+    },
+    section = {
+        format = \Large\bfseries\sffamily,
+    },
+    subsection = {
+        format = \large\bfseries\sffamily,
+    }
+}
+
+% ==========================================
+% 2. 基础数学与排版宏包
+% ==========================================
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm} % A4纸
+
+% ==========================================
+% 3. 画彩色框的宏包与马卡龙配色
+% ==========================================
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+% 婴儿蓝 (Baby Blue)
+\definecolor{macaronBlue}{HTML}{82C8E5}    
+\definecolor{macaronBlueBg}{HTML}{F2FAFD}  
+
+% 蜜桃橘 (Peach Orange)
+\definecolor{macaronPeach}{HTML}{FFAA85}   
+\definecolor{macaronPeachBg}{HTML}{FFF8F5} 
+
+% 薄荷绿 (Mint Green)
+\definecolor{macaronMint}{HTML}{8CD9B3}    
+\definecolor{macaronMintBg}{HTML}{F4FCF8}  
+
+% ==========================================
+% 4. 定义提示框（内部已使用 \sffamily 调用思源黑体）
+% ==========================================
+
+% 前置知识框（马卡龙蓝）
+\newtcolorbox{prereq}{
+  enhanced, 
+  colback=macaronBlueBg,        
+  colframe=macaronBlueBg,       
+  boxrule=0pt,                  
+  arc=3mm,                      
+  left=5mm, right=5mm, top=3mm, bottom=3mm, 
+  borderline west={1.5mm}{0mm}{macaronBlue}, 
+  fonttitle=\bfseries\sffamily, 
+  coltitle=macaronBlue!70!black,
+  colbacktitle=macaronBlueBg,   
+  attach title to upper={},     
+  title=【前置知识】
+}
+
+% 思维碰撞框（马卡龙蜜桃橘）
+\newtcolorbox{thinking}{
+  enhanced, 
+  colback=macaronPeachBg,       
+  colframe=macaronPeachBg,      
+  boxrule=0pt, 
+  arc=3mm, 
+  left=5mm, right=5mm, top=3mm, bottom=3mm,
+  borderline west={1.5mm}{0mm}{macaronPeach}, 
+  fonttitle=\bfseries\sffamily, 
+  coltitle=macaronPeach!60!black, 
+  colbacktitle=macaronPeachBg,
+  attach title to upper={}, 
+  title=【思维碰撞】
+}
+
+% 自我检验框（马卡龙薄荷绿）
+\newtcolorbox{selfcheck}{
+  enhanced, 
+  colback=macaronMintBg,        
+  colframe=macaronMintBg,       
+  boxrule=0pt, 
+  arc=3mm, 
+  left=5mm, right=5mm, top=3mm, bottom=3mm,
+  borderline west={1.5mm}{0mm}{macaronMint}, 
+  fonttitle=\bfseries\sffamily, 
+  coltitle=macaronMint!60!black, 
+  colbacktitle=macaronMintBg,
+  attach title to upper={}, 
+  title=【自我检验】
+}
+
+% ==========================================
+% 5. 正文开始
+% ==========================================
 \begin{document}
+
 \tableofcontents
+
 \include{chapters/01_sets}
+
 \end{document}
