@@ -1,51 +1,269 @@
 % !TEX root = ../main.tex
 \chapter{集合与常用逻辑用语}
 
+\section{集合}
+
+% 提醒读者复习前置知识
 \begin{prereq}
 在阅读本章之前，你需要知道：\\
-什么是数字，即整数、有理数、实数等概念.
-如果你对以上概念感到模糊，请先复习初中的数学内容.
+什么是数字，即自然数、整数、有理数、实数等概念。\\
+如果你对以上概念感到模糊，请先复习初中的数学内容。
 \end{prereq}
-
-\section{集合}
 
 \subsection{集合及其表示方法}
 
-在数学中，我们经常用“集合”来对所研究的对象进行分类.
+在数学中，我们经常用“集合”来对所研究的对象进行分类。
 
-\textbf{定义}：一般地，我们把研究对象统称为\textbf{元素}（element），把一些元素组成的总体叫做\textbf{集合}（set）（有时简称为\textbf{集}）.
+\textbf{定义}：一般地，我们把研究对象统称为\textbf{元素}（element），把一些元素组成的总体叫做\textbf{集合}（set，有时简称为\textbf{集}）。
 
+集合通常用大写字母 \(A, B, C, \cdots\) 表示，集合的元素通常用小写字母 \(a, b, c, \cdots\) 表示。
 
-集合通常用大写字母 \(A, B, C,…\) 表示，集合的元素通常用小写字母 \(a, b, c,…\) 表示.
+% 术语严格界定：朴素集合论与公理化集合论
+\begin{termbox}[朴素集合论与公理化集合论]
+\textbf{朴素集合论}（naïve set theory）是最原始的集合理论，它把“集合”当作不加形式化定义的自明概念，仅凭直觉认为“任意一堆确定的对象”都能构成集合。19世纪末，格奥尔格·康托尔（Georg Cantor）创立了该理论的基本框架。
 
+但朴素集合论存在逻辑隐患。1901年，伯特兰·罗素（Bertrand Russell）提出\textbf{罗素悖论}：若允许“所有不包含自身的集合”构成一个集合，会推出矛盾。为消除此类悖论，现代数学采用\textbf{公理化集合论}（如 \textbf{ZFC 系统}，即策梅洛–弗兰克尔集合论），通过一组严格的公理来限定“什么样的对象能构成集合”。高中教材在操作层面与朴素集合论一致，但已在公理化框架下获得严格的基础。
+\end{termbox}
+
+% 易错点提示：集合的元素类型
 \begin{thinking}
-\textbf{常犯的错误：} 以为集合里只能装数字.\\
-\textbf{打破思维局限：} 集合里可以装任何东西！可以装人、装字母、装图形，甚至装另一个集合.
+\textbf{常犯的错误：} 以为集合里只能装数字。\\
+\textbf{打破思维局限：} 集合的元素可以是任何确定的数学对象——数、字母、点、图形、函数，甚至另一个集合。
 \end{thinking}
 
+\subsubsection*{集合与元素的关系}
 
-\textbf{集合与元素的关系}：如果a是集合A的元素，记作\(a \in A\)，读作“a属于A”.\\
-如果a不是集合A的元素，记作\(a \notin A\)，读作“a不属于A”.
+如果 \(a\) 是集合 \(A\) 的元素，记作 \(a \in A\)，读作“\(a\) 属于 \(A\)”。\\
+如果 \(a\) 不是集合 \(A\) 的元素，记作 \(a \notin A\)，读作“\(a\) 不属于 \(A\)”。
 
+元素与集合之间只有“属于”和“不属于”两种关系，二者必居其一且仅居其一。
 
-元素与集合之间只有“属于”和“不属于”两种关系.
+\subsubsection*{集合中元素的三个特性}
 
-
-\textbf{集合中元素的三个特性}：确定性：给定集合后，任一对象是否属于该集合必须确定.\\
-互异性：同一个集合中，不能有重复的元素.\\
-无序性：集合里的元素是没有顺序的，如\(\{1, 2\} = \{2, 1\}\).
-
-
-\subsection{集合的基本关系}
-
-\section*{习题 1.1}
-\textbf{A组}
 \begin{enumerate}
-    \item 判断以下是否构成集合：所有的无理数、著名的数学家.
-    \item 用符号 \(\in\) 或 \(\notin\) 填空： \(0 \_\_\_ N^*\) ； \(-1 \_\_\_ Z\).
+    \item \textbf{确定性}：给定集合后，任一对象是否属于该集合必须是明确的。
+    \item \textbf{互异性}：同一个集合中，不能有重复的元素。
+    \item \textbf{无序性}：集合中的元素之间没有先后顺序，如 \(\{1, 2\} = \{2, 1\}\)。
 \end{enumerate}
 
-\textbf{B组}
-\begin{enumerate}
-    \item 已知集合 \(A = \{a+2, a^2+2a\}\)，且 \(1 \in A\)，求实数 \(a\) 的值.（提示：想想互异性！两个元素不能相等.）
-\end{enumerate}
+\begin{termbox}[多重集与有序对]
+百科在界定“集合”时强调元素\textbf{互异且无序}。与之形成对照的两个概念是：
+\begin{itemize}
+    \item \textbf{多重集（multiset）}：允许同一元素重复出现的“集合式”结构。如 \(\{1,2,2,3\}\) 作为多重集是合法的，作为集合则不合法。
+    \item \textbf{有序对（ordered pair）}：记作 \((a,b)\)，其中 \(a,b\) 的次序是本质的，\((a,b) \neq (b,a)\)（除非 \(a=b\)）。后续学习“平面直角坐标系中的点集”时，集合的元素正是有序对。
+\end{itemize}
+\end{termbox}
+
+\subsubsection*{集合的表示方法}
+
+集合的表示方法主要包括列举法、描述法、图像法、区间法和符号法。针对不同的集合类型和语境，选择合适的表示方法能极大提升数学表达的严谨性与直观性。
+
+\textbf{1. 列举法}\\
+把集合的所有元素逐一列举出来，写在大括号内。
+适用：元素个数较少，或元素呈现明显规律。\\
+示例：光学中的三原色集合 \(= \{\text{红}, \text{绿}, \text{蓝}\}\)；小于 5 的正整数集合 \(= \{1, 2, 3, 4\}\)；所有正偶数集合 \(= \{2, 4, 6, 8, \cdots\}\)（当元素有规律且无限时，可通过列举部分元素并辅以省略号表示规律）。
+
+\textbf{2. 描述法（集合构建式）}\\
+用文字或数学符号刻画集合中元素的共同特征。其标准形式为 \(\{x \mid P(x)\}\)，其中 \(x\) 是\textbf{代表元素}，\(P(x)\) 是元素必须满足的性质。\\
+示例：由 2 的平方根组成的集合 \(B = \{x \mid x^2 = 2\}\)；所有奇数 \(= \{x \mid x=2k+1, k \in \mathbb{Z}\}\)。
+
+% 易错点提示：描述法的代表元素
+\begin{termbox}[描述法的代表元素与全集限定]
+描述法 \(\{x \mid P(x)\}\) 中的 \(x\) 称为\textbf{代表元素}，它决定了集合中“装的是什么类型的东西”。同一个方程，代表元素不同，集合完全不同：
+\begin{itemize}
+    \item \(\{x \mid y=x^2+1\}\)：代表元素是 \(x\)，可取任意实数，故该集合为 \(\mathbb{R}\)；
+    \item \(\{y \mid y=x^2+1\}\)：代表元素是 \(y\)，受 \(y \geq 1\) 限制，故该集合为 \(\{y \mid y \geq 1\}\)；
+    \item \(\{(x,y) \mid y=x^2+1\}\)：代表元素是点 \((x,y)\)，故该集合是抛物线上的全体点。
+\end{itemize}
+此外，严格表述的描述法应明确\textbf{全集范围}。高中教材常省略 \(\in \mathbb{R}\) 等全集标注，但从严格定义的角度，代表元素的可取范围应当明确。
+\end{termbox}
+
+\textbf{3. 图像法（韦恩图法 / Venn Diagram）}\\
+利用二维平面上的点集来表示集合。通常用平面上的一条封闭曲线（如矩形或圆形）的内部区域代表一个集合。这是一种极其直观的图形表示法，在后续表达集合间的交、并、补等运算关系时，韦恩图是极为重要的辅助工具。
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        % 全集 U 的矩形
+        \filldraw[fill=gray!5, draw=gray!50!black, thick, rounded corners=2mm] 
+            (0,0) rectangle (8, 4.5);
+            
+        % 集合 A
+        \filldraw[fill=macaronPink, fill opacity=0.5, draw=macaronPink!80!black, thick] 
+            (3, 2.25) circle (1.5);
+            
+        % 集合 B
+        \filldraw[fill=macaronMint, fill opacity=0.6, draw=macaronMint!70!black, thick] 
+            (5, 2.25) circle (1.5);
+            
+        \node[font=\Large\sffamily\bfseries, text=gray!70!black] at (0.5, 4.0) {U};
+        \node[font=\Large\sffamily\bfseries, text=macaronMint!80!black] at (3, 2.25) {A};
+        \node[font=\Large\sffamily\bfseries, text=macaronPink!80!black] at (5, 2.25) {B};
+    \end{tikzpicture}
+    \caption{全集 \(U\) 中的两个集合 \(A\) 与 \(B\) }
+\end{figure}
+
+从图中可以直观地看出：\(A \cup B\) 是粉色和绿色覆盖的所有区域；而 \(A \cap B\) 则是两个圆重叠的深色区域。
+
+\textbf{4. 区间法}\\
+数学分析中，最常遇到的实数集子集是区间。设 \(a, b\) 是两个相异的实数，且 \(a < b\)：
+\begin{itemize}
+    \item 满足不等式 \(a < x < b\) 的所有实数 \(x\) 的集合，称为以 \(a, b\) 为端点的\textbf{开区间}，记作 \((a, b)\)；
+    \item 满足不等式 \(a \leq x \leq b\) 的集合，称为\textbf{闭区间}，记作 \([a, b]\)；
+    \item 满足 \(a \leq x < b\) 或 \(a < x \leq b\) 的集合，称为\textbf{半开半闭区间}，分别记作 \([a, b)\) 及 \((a, b]\)。
+\end{itemize}
+
+此外，还有无限区间。例如，\(x > a\) 可记为 \((a, +\infty)\)；\(x \geq a\) 记为 \([a, +\infty)\)；\(x < b\) 记为 \((-\infty, b)\)；全体实数 \(\mathbb{R}\) 可记为 \((-\infty, +\infty)\)。注意：由于 \(+\infty\) 与 \(-\infty\) 不是具体的实数，它们旁边只能使用圆括号。
+
+% 易错点提示：区间符号与集合表示法
+\begin{thinking}
+\textbf{注意区分：} 区间符号 \((a, b)\) 与有序对 \((a, b)\) 在书写形式上相同，但含义截然不同。
+区间 \((a, b)\) 表示一个无限集 \(\{x \mid a < x < b\}\)；而有序对 \((a, b)\) 表示平面直角坐标系中的一个具体点。具体含义需结合上下文语境判断。
+\end{thinking}
+
+\textbf{5. 符号法（常用数集）}\\
+有些特殊的集合在数学中被约定俗成地用特定的字母符号表示。高中阶段必须掌握的有：
+\begin{itemize}
+    \item 非负整数集合（自然数集合）：\(\mathbb{N} = \{0, 1, 2, 3, \cdots\}\)；
+    \item 正整数集合：\(\mathbb{N}^*\) 或 \(\mathbb{N}_+ = \{1, 2, 3, \cdots\}\)；
+    \item 整数集合：\(\mathbb{Z} = \{\cdots, -1, 0, 1, \cdots\}\)；
+    \item 有理数集合：\(\mathbb{Q}\)；
+    \item 实数集合：\(\mathbb{R}\)（包括有理数和无理数）；
+    \item 空集：\(\emptyset\)（不含有任何元素的集合）。
+\end{itemize}
+此外，在拓展学习中还会遇到：正有理数集合 \(\mathbb{Q}^+\)、负有理数集 \(\mathbb{Q}^-\)、正实数集合 \(\mathbb{R}^+\)、负实数集合 \(\mathbb{R}^-\)。
+
+\begin{termbox}[复数集 \(\mathbb{C}\) 与数集的范围]
+上述数集之间存在严格的包含关系：\(\mathbb{N}^* \subset \mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}\)。\\
+\textbf{复数集合}通常记作 \(\mathbb{C}\)。在高中后期学习“复数”时可知，实数集 \(\mathbb{R}\) 是复数集 \(\mathbb{C}\) 的真子集（\(\mathbb{R} \subsetneq \mathbb{C}\)），即所有实数都是复数，但复数不一定是实数。
+\end{termbox}
+
+\subsubsection*{集合的分类}
+
+按元素个数将集合分为三类：
+\begin{itemize}
+    \item \textbf{有限集}：含有有限个元素的集合；
+    \item \textbf{无限集}：含有无限个元素的集合；
+    \item \textbf{空集}：不含任何元素的集合，记作 \(\emptyset\)。
+\end{itemize}
+
+% 术语严格界定：空集与包含空集的集合
+\begin{termbox}[空集 \(\emptyset\) 与 \(\{0\}\)、\(\{\emptyset\}\) 的严格区分]
+\begin{itemize}
+    \item \(\emptyset\) 是\textbf{不含任何元素}的集合，基数（元素个数）为 0。
+    \item \(\{0\}\) 是\textbf{含有一个元素 \(0\)} 的集合，基数为 1。
+    \item \(\{\emptyset\}\) 是以\textbf{空集为元素}的集合，基数为 1：它有一个元素，那个元素是 \(\emptyset\)。
+\end{itemize}
+三者关系严格表述为：\(\emptyset \in \{\emptyset\}\)，但 \(\emptyset \notin \emptyset\)；\(0 \in \{0\}\)，但 \(0 \notin \emptyset\)。在解方程时，若说“解集为 \(\emptyset\)”，表示方程无解，这不等同于“解为 \(0\)”。
+\end{termbox}
+
+% 本节自测题
+\begin{selfcheck}
+合上书本，试着回答：
+1. 你所在的班级，所有“高个子”能组成一个集合吗？为什么？
+2. 集合 \(\{1, 2, 3\}\) 和集合 \(\{3, 2, 1\}\) 是同一个集合吗？
+3. 空集 \(\emptyset\) 和集合 \(\{0\}\) 是什么关系？
+\end{selfcheck}
+
+% 这里的 \section 会自动另起一页
+\section{集合的基本关系}
+
+\textbf{1. 子集（Subset）}\\
+如果集合 \(A\) 中的任意一个元素都是集合 \(B\) 中的元素，则称集合 \(A\) 为集合 \(B\) 的\textbf{子集}，记作 \(A \subseteq B\)（或 \(B \supseteq A\)），读作“\(A\) 包含于 \(B\)”。
+
+\textbf{2. 真子集（Proper Subset）}\\
+如果 \(A \subseteq B\)，且存在元素 \(x \in B\) 但 \(x \notin A\)（即 \(B\) 中至少有一个元素不属于 \(A\)），则称 \(A\) 是 \(B\) 的\textbf{真子集}，记作 \(A \subsetneq B\)（部分教材也记作 \(A \subset B\)）。
+
+\textbf{3. 集合相等}\\
+如果 \(A \subseteq B\) 且 \(B \subseteq A\)，则称集合 \(A\) 与集合 \(B\) \textbf{相等}，记作 \(A = B\)。这也是证明两个集合相等的常用方法。
+
+% 核心易错点：空集在子集讨论中的特殊性
+\begin{thinking}
+\textbf{极度易错点：空集的特殊性！}\\
+规定：\textbf{空集是任何集合的子集}，即对任何集合 \(A\)，都有 \(\emptyset \subseteq A\)。\\
+同时，\textbf{空集是任何非空集合的真子集}。在解含参数的集合问题时（如已知 \(A \subseteq B\)），如果 \(A\) 是由参数决定的集合，\textbf{必须单独讨论 \(A = \emptyset\) 的情况}。这是理论应用中极易遗漏的隐蔽条件。
+\end{thinking}
+
+\subsection{集合的基本运算}
+
+集合代数（algebra of sets）研究集合的运算及其性质，是集合论中的“算术”。本节讨论高中阶段三种基本运算：并集、交集与补集。
+
+\textbf{1. 并集（Union）}\\
+由属于集合 \(A\) \textbf{或}属于集合 \(B\) 的所有元素组成的集合，称为 \(A\) 与 \(B\) 的\textbf{并集}，记作 \(A \cup B\)，即
+\[
+A \cup B = \{x \mid x \in A \ \text{或}\ x \in B\}.
+\]
+并集运算满足交换律（\(A \cup B = B \cup A\)）、结合律（\((A \cup B) \cup C = A \cup (B \cup C)\)），且 \(A \subseteq A \cup B\)。
+
+\textbf{2. 交集（Intersection）}\\
+由\textbf{既}属于集合 \(A\) \textbf{又}属于集合 \(B\) 的所有元素组成的集合，称为 \(A\) 与 \(B\) 的\textbf{交集}，记作 \(A \cap B\)，即
+\[
+A \cap B = \{x \mid x \in A \ \text{且}\ x \in B\}.
+\]
+交集同样满足交换律与结合律，且 \(A \cap B \subseteq A\)，\(A \cap B \subseteq B\)。
+
+\textbf{3. 全集与补集（Complement）}\\
+补运算的前提是存在一个由上下文确定的\textbf{全集} \(U\)，通常上下文中的其他集合都是 \(U\) 的子集。对于 \(U\) 的子集 \(A\)，其在 \(U\) 中的\textbf{补集}定义为
+\[
+\complement_U A = \{x \in U \mid x \notin A\}.
+\]
+即 \(U\) 中所有不属于 \(A\) 的元素组成的集合。
+
+\begin{termbox}[集合运算的代数结构]
+集合的并、交、补运算满足一系列代数律，其中最重要的是\textbf{德·摩根律（De Morgan's laws）}：
+\[
+\complement_U (A \cup B) = (\complement_U A) \cap (\complement_U B),\qquad
+\complement_U (A \cap B) = (\complement_U A) \cup (\complement_U B).
+\]
+此外，并集与交集之间满足\textbf{分配律}：\(A \cap (B \cup C) = (A \cap B) \cup (A \cap C)\)，\(A \cup (B \cap C) = (A \cup B) \cap (A \cup C)\)。空集 \(\emptyset\) 和全集 \(U\) 分别充当并集与交集的单位元：\(A \cup \emptyset = A\)，\(A \cap U = A\)。
+\end{termbox}
+
+% 这里的 \section 会自动另起一页
+\section{常用逻辑用语}
+
+\subsection{命题与量词}
+
+\textbf{命题}是能够判断真假的陈述句。疑问句、祈使句以及含有变量的开语句（如“\(x > 5\)”）不构成命题。
+
+\textbf{全称量词}：短语“所有的”“任意一个”“每一个”等在陈述中表示整体或全部，用符号 \(\forall\) 表示。含有全称量词的命题称为\textbf{全称量词命题}，一般形式为
+\[
+\forall x \in M,\ p(x).
+\]
+
+\textbf{存在量词}：短语“存在一个”“至少有一个”等在陈述中表示个别或一部分，用符号 \(\exists\) 表示。含有存在量词的命题称为\textbf{存在量词命题}（也称特称命题），一般形式为
+\[
+\exists x \in M,\ p(x).
+\]
+
+\subsection{全称量词命题与存在量词命题的否定}
+
+全称量词命题与存在量词命题的否定遵循严格的对称规则：
+
+\begin{itemize}
+    \item \(\neg\bigl(\forall x \in M,\ p(x)\bigr) \iff \exists x \in M,\ \neg p(x)\)；
+    \item \(\neg\bigl(\exists x \in M,\ p(x)\bigr) \iff \forall x \in M,\ \neg p(x)\)。
+\end{itemize}
+
+简言之：\textbf{全称命题的否定是存在命题，存在命题的否定是全称命题}，同时结论 \(p(x)\) 变为其否定 \(\neg p(x)\)。
+
+\begin{thinking}
+\textbf{写否定时的常见错误}：只把“所有”改成“存在”，却忘记否定后面的结论。\\
+例如：“所有实数 \(x\) 都满足 \(x^2 \geq 0\)”的否定，不是“存在实数 \(x\) 满足 \(x^2 \geq 0\)”（这仍是真命题，没有完成否定），而是“\textbf{存在实数 \(x\)，使得 \(x^2 < 0\)}”。量词与结论必须\textbf{同时}翻转。
+\end{thinking}
+
+\subsection{充分条件、必要条件}
+
+设命题 \(p\) 与 \(q\)。若“若 \(p\) 则 \(q\)”为真命题（记作 \(p \Rightarrow q\)），则称 \(p\) 是 \(q\) 的\textbf{充分条件}，\(q\) 是 \(p\) 的\textbf{必要条件}。
+
+\begin{itemize}
+    \item 若 \(p \Rightarrow q\) 但 \(q \nRightarrow p\)，则 \(p\) 是 \(q\) 的\textbf{充分不必要条件}。
+    \item 若 \(p \Rightarrow q\) 且 \(q \Rightarrow p\)（记作 \(p \Leftrightarrow q\)），则 \(p\) 是 \(q\) 的\textbf{充分必要条件}，简称\textbf{充要条件}。
+\end{itemize}
+
+从集合视角看：设 \(p\) 对应集合 \(P\)，\(q\) 对应集合 \(Q\)。若 \(P \subseteq Q\)，则 \(p\) 是 \(q\) 的充分条件；若 \(P = Q\)，则 \(p\) 与 \(q\) 互为充要条件。
+
+\begin{termbox}[“充分”与“必要”的直观含义]
+“充分”意味着\textbf{有它就行}：只要 \(p\) 成立，\(q\) 一定成立。\\
+“必要”意味着\textbf{没它不行}：若 \(q\) 成立，则 \(p\) 必须成立（等价于 \(\neg p \Rightarrow \neg q\)）。\\
+以“三角形全等”（\(p\)）与“三角形面积相等”（\(q\)）为例：全等一定面积相等，所以全等是面积相等的充分条件；但面积相等不一定全等，所以全等不是面积相等的必要条件。因此，全等是面积相等的\textbf{充分不必要条件}。
+\end{termbox}
