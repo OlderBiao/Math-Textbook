@@ -17,7 +17,6 @@
 ]
 
 % 章节标题格式：强制调用无衬线字体（思源黑体）
-% 并设置 section 强制另起一页 (break=\newpage)
 \ctexset{
     chapter = {
         format = \huge\bfseries\sffamily,
@@ -27,7 +26,7 @@
     },
     section = {
         format = \Large\bfseries\sffamily,
-        break = \newpage % 这里实现了 1.1 到 1.2 自动换页
+        break = \newpage
     },
     subsection = {
         format = \large\bfseries\sffamily,
@@ -35,19 +34,18 @@
 }
 
 % ==========================================
-% 基础宏包与页面设置（改为 16 开尺寸）
-% 16 开纸典型尺寸：170mm × 240mm
+% 基础宏包与页面设置（16开尺寸）
 % ==========================================
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{geometry}
 \geometry{
     paperwidth=170mm, 
     paperheight=240mm, 
-    inner=22mm,   % 内侧装订边距（留宽一点）
-    outer=18mm,   % 外侧边距
+    inner=22mm, 
+    outer=18mm, 
     top=22mm, 
     bottom=20mm,
-    bindingoffset=5mm % 额外的装订偏移量，防止装订后文字被吞
+    bindingoffset=5mm
 }
 
 % ==========================================
@@ -56,17 +54,27 @@
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 
+% 婴儿蓝（前置知识）
 \definecolor{macaronBlue}{HTML}{82C8E5}    
 \definecolor{macaronBlueBg}{HTML}{F2FAFD}  
+
+% 蜜桃橘（思维碰撞）
 \definecolor{macaronPeach}{HTML}{FFAA85}   
 \definecolor{macaronPeachBg}{HTML}{FFF8F5} 
+
+% 薄荷绿（自我检验）
 \definecolor{macaronMint}{HTML}{8CD9B3}    
 \definecolor{macaronMintBg}{HTML}{F4FCF8}  
+
+% 樱花粉（韦恩图用）
 \definecolor{macaronPink}{HTML}{FFB7B2}
-\definecolor{macaronMint}{HTML}{B5EAD7}
+
+% 香芋紫（数学史话专用）
+\definecolor{macaronPurple}{HTML}{C3B1E1}  
+\definecolor{macaronPurpleBg}{HTML}{F8F6FC}
 
 % ==========================================
-% 自定义环境定义（提示框与术语框）
+% 自定义环境定义
 % ==========================================
 
 % 1. 前置知识框（蓝色）
@@ -93,15 +101,25 @@
   attach title to upper={}, title=【自我检验】
 }
 
-% 4. 术语界定框（灰色极简风，用于严格定义）
+% 4. 术语界定框（灰色极简风）
 \newtcolorbox{termbox}[1][]{
   enhanced, breakable, colback=gray!5!white, colframe=gray!40!white, boxrule=0.5pt, arc=2mm, 
   left=4mm, right=4mm, top=2mm, bottom=2mm, fonttitle=\bfseries\sffamily, 
   coltitle=gray!80!black, colbacktitle=gray!10!white, title=【术语界定】#1
 }
 
+% 5. 数学史话框（紫色，专门讲历史故事）
+\newtcolorbox{mathhistory}[1][数学史话]{
+  enhanced, breakable, colback=macaronPurpleBg, colframe=macaronPurpleBg, boxrule=0pt, arc=3mm, 
+  left=5mm, right=5mm, top=3mm, bottom=3mm, borderline west={1.5mm}{0mm}{macaronPurple}, 
+  fonttitle=\bfseries\sffamily, coltitle=macaronPurple!60!black, colbacktitle=macaronPurpleBg,
+  attach title to upper={}, title=【#1】
+}
+
 \usepackage{tikz}
 \usetikzlibrary{patterns}
+
+\raggedbottom
 
 \begin{document}
 \tableofcontents
