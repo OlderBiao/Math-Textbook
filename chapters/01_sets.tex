@@ -67,11 +67,29 @@
     \item \textbf{无序性}：集合中的元素之间没有先后顺序，如 \(\{1, 2\} = \{2, 1\}\)。
 \end{enumerate}
 
-% 【新增考点】互异性的实战应用
+% 【新增考点】互异性的实战应用 (修正了原来的例子)
 \begin{thinking}
 \textbf{含参集合问题中的“互异性”：}\\
-在高考和各类模拟题中，常常给出含有参数的集合（如 \(A = \{1, 3, a^2\}\)），并告知某个值属于该集合（如 \(3 \in A\)），让你求参数。\\
-\textbf{注意：} 解出参数后，\textbf{必须}代回集合检验！如果 \(a=1\) 或 \(a=-1\)，代回后 \(a^2=1\)，集合变成 \(\{1, 3, 1\}\)，违背了互异性，此时必须\textbf{舍去}该解。不检验互异性是这类题失分的最大原因。
+在高考和各类模拟题中，常常给出含有参数的集合，让你求参数。\\
+\textbf{经典案例：} 已知集合 \(A = \{1, 3, a\}\)，且 \(a^2 \in A\)，求 \(a\) 的值。\\
+\textbf{解析：} 因为 \(a^2 \in A\)，所以 \(a^2\) 只能是 \(1\) 或 \(3\)。
+若 \(a^2=1\)，解得 \(a=1\) 或 \(a=-1\)。但若 \(a=1\)，集合变为 \(\{1, 3, 1\}\)，违背互异性，故 \(a=1\) 舍去；若 \(a=-1\)，集合为 \(\{-1, 3, 1\}\)，符合题意。
+若 \(a^2=3\)，解得 \(a=\pm\sqrt{3}\)，代入均符合题意。\\
+\textbf{结论：} 解出参数后，\textbf{必须}代回集合检验互异性！不检验是这类题失分的最大原因。
+\end{thinking}
+
+% 【核心考点精讲】方程解集分类讨论
+\begin{thinking}
+\textbf{含参方程与解集的分类讨论}\\
+已知集合 \(A = \{x \mid ax^2 + 5x + 2 = 0\}\)，若 \(A\) 的子集至多有两个，求 \(a\) 的范围。\\
+\textbf{解析：} \(A\) 的子集至多有两个，说明 \(A\) 中至多有 \(1\) 个元素（即方程至多 \(1\) 个根）。
+\begin{itemize}
+    \item (1) 当 \(a=0\) 时，方程化为一元一次方程 \(5x+2=0\)，有一个根，符合题意。
+    \item (2) 当 \(a \neq 0\) 时，方程为一元二次方程。若只有 \(1\) 个根，则 \(\Delta = 25 - 8a = 0\)，解得 \(a = \frac{25}{8}\)。
+    \item 若 \(A = \varnothing\)（没有根），则 \(\Delta < 0\)，即 \(a > \frac{25}{8}\)，此时 \(A\) 的子集只有 \(1\) 个（空集），也符合“至多两个”。
+\end{itemize}
+综上，\(a = 0\) 或 \(a \ge \frac{25}{8}\)。\\
+\textbf{避坑指南：} 看到 \(ax^2\) 必先问二次项系数 \(a\) 是否为 \(0\)，切忌盲目使用判别式！
 \end{thinking}
 
 \begin{termbox}[多重集与有序对]
@@ -109,7 +127,7 @@
 \textbf{3. 图像法（韦恩图法 / Venn Diagram）}\\
 利用二维平面上的点集来表示集合。通常用平面上的一条封闭曲线（如矩形或圆形）的内部区域代表一个集合。这是一种极其直观的图形表示法，在后续表达集合间的交、并、补等运算关系时，韦恩图是极为重要的辅助工具。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}
         % 全集 U 的矩形
@@ -157,7 +175,7 @@
     \item 整数集合：\(\mathbb{Z} = \{\cdots, -1, 0, 1, \cdots\}\)；
     \item 有理数集合：\(\mathbb{Q}\)；
     \item 实数集合：\(\mathbb{R}\)（包括有理数和无理数）；
-    \item 空集：\(\emptyset\)（不含有任何元素的集合）。
+    \item 空集：\(\varnothing\)（不含有任何元素的集合）。
 \end{itemize}
 此外，在拓展学习中还会遇到：正有理数集合 \(\mathbb{Q}^+\)、负有理数集 \(\mathbb{Q}^-\)、正实数集合 \(\mathbb{R}^+\)、负实数集合 \(\mathbb{R}^-\)。
 
@@ -172,17 +190,17 @@
 \begin{itemize}
     \item \textbf{有限集}：含有有限个元素的集合；
     \item \textbf{无限集}：含有无限个元素的集合；
-    \item \textbf{空集}：不含任何元素的集合，记作 \(\emptyset\)。
+    \item \textbf{空集}：不含任何元素的集合，记作 \(\varnothing\)。
 \end{itemize}
 
 % 术语严格界定：空集与包含空集的集合
-\begin{termbox}[空集 \(\emptyset\) 与 \(\{0\}\)、\(\{\emptyset\}\) 的严格区分]
+\begin{termbox}[空集 \(\varnothing\) 与 \(\{0\}\)、\(\{\varnothing\}\) 的严格区分]
 \begin{itemize}
-    \item \(\emptyset\) 是\textbf{不含任何元素}的集合，基数（元素个数）为 0。
+    \item \(\varnothing\) 是\textbf{不含任何元素}的集合，基数（元素个数）为 0。
     \item \(\{0\}\) 是\textbf{含有一个元素 \(0\)} 的集合，基数为 1。
-    \item \(\{\emptyset\}\) 是以\textbf{空集为元素}的集合，基数为 1：它有一个元素，那个元素是 \(\emptyset\)。
+    \item \(\{\varnothing\}\) 是以\textbf{空集为元素}的集合，基数为 1：它有一个元素，那个元素是 \(\varnothing\)。
 \end{itemize}
-三者关系严格表述为：\(\emptyset \in \{\emptyset\}\)，但 \(\emptyset \notin \emptyset\)；\(0 \in \{0\}\)，但 \(0 \notin \emptyset\)。在解方程时，若说“解集为 \(\emptyset\)”，表示方程无解，这不等同于“解为 \(0\)”。
+三者关系严格表述为：\(\varnothing \in \{\varnothing\}\)，但 \(\varnothing \notin \varnothing\)；\(0 \in \{0\}\)，但 \(0 \notin \varnothing\)。在解方程时，若说“解集为 \(\varnothing\)”，表示方程无解，这不等同于“解为 \(0\)”。
 \end{termbox}
 
 % 本节自测题
@@ -190,7 +208,7 @@
 合上书本，试着回答：
 1. 你所在的班级，所有“高个子”能组成一个集合吗？为什么？
 2. 集合 \(\{1, 2, 3\}\) 和集合 \(\{3, 2, 1\}\) 是同一个集合吗？
-3. 空集 \(\emptyset\) 和集合 \(\{0\}\) 是什么关系？
+3. 空集 \(\varnothing\) 和集合 \(\{0\}\) 是什么关系？
 \end{selfcheck}
 
 % 这里的 \section 会自动另起一页
@@ -220,8 +238,27 @@
 % 核心易错点：空集在子集讨论中的特殊性
 \begin{thinking}
 \textbf{极度易错点：空集的特殊性！}\\
-规定：\textbf{空集是任何集合的子集}，即对任何集合 \(A\)，都有 \(\emptyset \subseteq A\)。\\
-同时，\textbf{空集是任何非空集合的真子集}。在解含参数的集合问题时（如已知 \(A \subseteq B\)），如果 \(A\) 是由参数决定的集合（特别是形如 \(\{x \mid ax+b=0\}\) 的方程解集），\textbf{必须单独讨论 \(A = \emptyset\) 的情况}（此时 \(a=0\) 且 \(b \neq 0\)）。这是高考中失分率极高的陷阱。
+规定：\textbf{空集是任何集合的子集}，即对任何集合 \(A\)，都有 \(\varnothing \subseteq A\)。\\
+同时，\textbf{空集是任何非空集合的真子集}。在解含参数的集合问题时（如已知 \(A \subseteq B\)），如果 \(A\) 是由参数决定的集合（特别是形如 \(\{x \mid ax+b=0\}\) 的方程解集），\textbf{必须单独讨论 \(A = \varnothing\) 的情况}（此时 \(a=0\) 且 \(b \neq 0\)）。这是高考中失分率极高的陷阱。
+\end{thinking}
+
+% 【核心题型】区间包含关系中的空集与端点讨论（含数轴）
+\begin{thinking}
+\textbf{连续区间包含关系的分类讨论}\\
+已知 \(A = \{1, 3\}\)，\(B = (m+1, 2m)\)，若 \(B \subseteq A\)，求 \(m\) 的范围。\\
+\textbf{解析：}
+\begin{itemize}
+    \item (1) 当 \(B = \varnothing\) 时，左端点 \(\ge\) 右端点，即 \(m+1 \ge 2m\)，解得 \(m \le 1\)。此时 \(\varnothing \subseteq A\) 显然成立。
+    \item (2) 当 \(B \neq \varnothing\) 时，需满足 \(m+1 < 2m\)（即 \(m > 1\)），且 \(B\) 是 \(A\) 的子集。由于 \(B\) 是开区间，\(A\) 是离散点集，不可能包含，此时无解。
+\end{itemize}
+\textbf{再看一例（端点检验）：} 已知 \(A = [0, 4]\)，\(B = [2m, m+2]\)，\(B \subseteq A\)。
+\begin{itemize}
+    \item (1) 当 \(B = \varnothing\) 时，\(2m > m+2 \implies m > 2\)。
+    \item (2) 当 \(B \neq \varnothing\) 时，\(2m \le m+2 \implies m \le 2\)。要保证 \(B \subseteq A\)，必须满足 \(\begin{cases} 2m \ge 0 \\ m+2 \le 4 \end{cases}\)，解得 \(0 \le m \le 2\)。
+\end{itemize}
+综上，\(m \ge 0\)。
+
+\textbf{黄金法则：} 遇到 \(A \subseteq B\) 或 \(A \cap B = A\)，第一反应永远是\textbf{“讨论 A 是否为空集”}，画数轴时特别注意\textbf{实心点与空心点（能否取等号）}。
 \end{thinking}
 
 \subsection{集合的基本运算}
@@ -242,6 +279,35 @@ A \cap B = \{x \mid x \in A \ \text{且}\ x \in B\}.
 \]
 交集同样满足交换律与结合律，且 \(A \cap B \subseteq A\)，\(A \cap B \subseteq B\)。
 
+% 补充数轴图，直观展示交集与并集
+\begin{center}
+    \centering
+\begin{tikzpicture}[scale=0.8]
+    % 集合 A: (-1, 3)
+    \draw[line width=2pt, macaronBlue] (-1, 0) -- (3, 0);
+    \draw[fill=white, draw=macaronBlue, thick] (-1, 0) circle (2.5pt);
+    \draw[fill=macaronBlue, draw=macaronBlue, thick] (3, 0) circle (2.5pt);
+    \node[macaronBlue, left, font=\small] at (-1.2, 0) {\(A\)};
+    
+    % 集合 B: (1, 5)
+    \draw[line width=2pt, macaronPeach, yshift=0.6cm] (1, 0) -- (5, 0);
+    \draw[fill=white, draw=macaronPeach, thick] (1, 0.6) circle (2.5pt);
+    \draw[fill=macaronPeach, draw=macaronPeach, thick] (5, 0.6) circle (2.5pt);
+    \node[macaronPeach, right, font=\small] at (5.2, 0.6) {\(B\)};
+    
+    % 坐标系
+    \draw[->, thick] (-2, -0.5) -- (7, -0.5) node[right] {\(x\)};
+    \foreach \x in {-1, 1, 3, 5} \draw (\x, -0.4) -- (\x, -0.6) node[below=2pt] {\x};
+    
+    % 结果：把文字放到图的右上角或右侧，绝不与数轴重叠
+    \node[macaronPurple, anchor=west, font=\small] at (1, 1.5) {\(A \cup B = (-1, 5)\)};
+    
+    % 交集线段加粗画出
+    \draw[line width=3pt, macaronMint, yshift=-0.8cm] (1, 0) -- (3, 0);
+    \node[macaronMint, anchor=west, font=\small] at (1, -2.5) {\(A \cap B = (1, 3)\)};
+\end{tikzpicture}
+\end{center}
+
 \textbf{3. 全集与补集（Complement）}\\
 补运算的前提是存在一个由上下文确定的\textbf{全集} \(U\)，通常上下文中的其他集合都是 \(U\) 的子集。对于 \(U\) 的子集 \(A\)，其在 \(U\) 中的\textbf{补集}定义为
 \[
@@ -251,11 +317,11 @@ A \cap B = \{x \mid x \in A \ \text{且}\ x \in B\}.
 
 % 【新增考点】交并补的等价转化与容斥原理
 \begin{thinking}
-\textbf{考试常用的等价转化（高频）：}
+\textbf{考试常用的等价转化：}
 \begin{itemize}
     \item \(A \cup B = A \iff B \subseteq A\) （并集不变大，说明 \(B\) 被 \(A\) 吃了）
     \item \(A \cap B = A \iff A \subseteq B\) （交集没变小，说明 \(A\) 本来就在 \(B\) 里）
-    \item \(\complement_U A \supseteq B \iff A \cap B = \emptyset\) （\(A\) 的补集包含 \(B\)，说明 \(A\) 与 \(B\) 毫无交集）
+    \item \(\complement_U A \supseteq B \iff A \cap B = \varnothing\) （\(A\) 的补集包含 \(B\)，说明 \(A\) 与 \(B\) 毫无交集）
 \end{itemize}
 遇到含有参数的集合运算题，不要硬算交并补，先翻译成\textbf{包含关系}（\(\subseteq\)），画个数轴或韦恩图，能大大简化过程。
 \end{thinking}
@@ -275,7 +341,7 @@ A \cap B = \{x \mid x \in A \ \text{且}\ x \in B\}.
 \complement_U (A \cup B) = (\complement_U A) \cap (\complement_U B),\qquad
 \complement_U (A \cap B) = (\complement_U A) \cup (\complement_U B).
 \]
-此外，并集与交集之间满足\textbf{分配律}：\(A \cap (B \cup C) = (A \cap B) \cup (A \cap C)\)，\(A \cup (B \cap C) = (A \cup B) \cap (A \cup C)\)。空集 \(\emptyset\) 和全集 \(U\) 分别充当并集与交集的单位元：\(A \cup \emptyset = A\)，\(A \cap U = A\)。
+此外，并集与交集之间满足\textbf{分配律}：\(A \cap (B \cup C) = (A \cap B) \cup (A \cap C)\)，\(A \cup (B \cap C) = (A \cup B) \cap (A \cup C)\)。空集 \(\varnothing\) 和全集 \(U\) 分别充当并集与交集的单位元：\(A \cup \varnothing = A\)，\(A \cap U = A\)。
 \end{termbox}
 
 % 这里的 \section 会自动另起一页
@@ -313,7 +379,7 @@ A \cap B = \{x \mid x \in A \ \text{且}\ x \in B\}.
     \item \textbf{原命题}：“所有实数 \(x\) 都满足 \(x^2 \geq 0\)”。
     \item \textbf{错误否定}：“存在实数 \(x\) 满足 \(x^2 \geq 0\)”（这仍是真命题，没有完成否定）。
     \item \textbf{正确否定}：“\textbf{存在实数 \(x\)，使得 \(x^2 < 0\)}”。
-    \item \textbf{高阶例子}：命题“\(\forall x > 0, x > 1 \ \text{或}\ x < -1\)”的否定是“\(\exists x > 0\)，使得 \(x \leq 1 \ \text{且}\ x \geq -1\)”（即 \(x \leq 1\) 且 \(x \geq -1\)）。量词翻转的同时，“或”变成了“且”。
+    \item \textbf{高阶例子}：命题“\(\forall x > 0, x > 1 \ \text{或}\ x < -1\)”的否定是“\(\exists x > 0\)，使得 \(x \leq 1 \ \text{且}\ x \geq -1\)”（即 \(-1 \leq x \leq 1\)）。量词翻转的同时，“或”变成了“且”。
 \end{itemize}
 \end{thinking}
 
@@ -342,3 +408,18 @@ A \cap B = \{x \mid x \in A \ \text{且}\ x \in B\}.
 “必要”意味着\textbf{没它不行}：若 \(q\) 成立，则 \(p\) 必须成立（等价于 \(\neg p \Rightarrow \neg q\)）。\\
 以“三角形全等”（\(p\)）与“三角形面积相等”（\(q\)）为例：全等一定面积相等，所以全等是面积相等的充分条件；但面积相等不一定全等，所以全等不是面积相等的必要条件。因此，全等是面积相等的\textbf{充分不必要条件}。
 \end{termbox}
+
+% 【拓展拔高】充分条件与不等式恒成立的综合应用
+\begin{thinking}
+\textbf{充分条件结合不等式恒成立}\\
+已知命题 \(p: 1 \le x \le 2\)，命题 \(q: x^2 - 2x + m > 0\) 成立。\\
+若命题 \(p\) 是命题 \(q\) 的充分条件，求实数 \(m\) 的范围。\\
+\textbf{解析：} 
+\(p\) 是 \(q\) 的充分条件 \(\implies p \Rightarrow q\)。\\
+即当 \(1 \le x \le 2\) 时，不等式 \(x^2 - 2x + m > 0\) 必须恒成立。\\
+\textbf{分离参数法：} \(m > -x^2 + 2x\) 在 \(x \in [1, 2]\) 上恒成立。\\
+只需 \(m > (-x^2 + 2x)_{\max}\)。\\
+因为二次函数 \(y = -x^2 + 2x = -(x-1)^2 + 1\) 的对称轴为 \(x=1\)，在区间 \([1, 2]\) 上单调递减。\\
+所以当 \(x=1\) 时取得最大值，即 \((-x^2 + 2x)_{\max} = 1\)。\\
+因此，\(m > 1\)。
+\end{thinking}
