@@ -1,14 +1,131 @@
 % !TEX root = ../main.tex
 \chapter{等式与不等式}
+
 \section{等式}
+
+\begin{prereq}
+在进入本章之前，你需要确保掌握：
+1. 有理数的四则运算与符号法则。
+2. 整式的乘法公式。
+\end{prereq}
+
+% 吸收手写笔记：乘法公式
+\begin{termbox}[常用乘法公式补充]
+除了初中学的平方差、完全平方公式，高中阶段还需熟练运用：
+\begin{itemize}
+    \item \textbf{立方差}：\(a^3 - b^3 = (a-b)(a^2 + ab + b^2)\)
+    \item \textbf{立方和}：\(a^3 + b^3 = (a+b)(a^2 - ab + b^2)\)
+    \item \textbf{完全立方}：\((a \pm b)^3 = a^3 \pm 3a^2b + 3ab^2 \pm b^3\)
+\end{itemize}
+\end{termbox}
+
 \subsection{等式的性质与方程的解集}
-\subsection{一元二次方程的解集及其根与系数的关系}
-\subsection{方程组的解集}
 
+\textbf{等式}是用等号“\(=\)”连接两个数学对象的表达式。
 
+\begin{termbox}[等式的基本性质]
+对称性、传递性、可加性（\(a \pm c = b \pm c\)）、可乘性、可除性（\(c \neq 0\)）。
+\end{termbox}
+
+\begin{thinking}
+\textbf{整体代换（化归思想）}\\
+已知 \(f(x)=x^2+1\)，求 \(f(2x)\)。将 \(2x\) 视为整体代入：\(f(2x) = (2x)^2+1 = 4x^2+1\)。
+\end{thinking}
+
+\subsection{一元二次方程的解集及韦达定理}
+
+\(ax^2 + bx + c = 0\)（\(a \neq 0\)），判别式 \(\Delta = b^2 - 4ac\)。
+\(\Delta > 0\) 两不等实根；\(\Delta = 0\) 两相等实根；\(\Delta < 0\) 无实根（解集为 \(\varnothing\)）。
+
+\textbf{韦达定理}：\(x_1 + x_2 = -\frac{b}{a}\)，\(x_1 x_2 = \frac{c}{a}\)。
+
+\begin{thinking}
+\textbf{二级结论与避坑：} \\
+1. 变形：\(x_1^2 + x_2^2 = (x_1+x_2)^2 - 2x_1x_2\)；\(\frac{1}{x_1} + \frac{1}{x_2} = \frac{x_1+x_2}{x_1x_2}\)。\\
+2. \textbf{致命陷阱}：利用韦达定理求含参变量时，\textbf{必须}保证原方程有实根（\(\Delta \geq 0\)），解出参数后必须代回验证。
+\end{thinking}
 
 \section{不等式}
+
 \subsection{不等式及其性质}
-\subsection{不等式的解集}
+
+\begin{termbox}[不等式的基本性质]
+\begin{itemize}
+    \item 传递性：\(a > b, b > c \implies a > c\)。
+    \item 可加性：\(a > b \implies a \pm c > b \pm c\)。
+    \item 可乘性：\(c > 0\) 方向不变；\(c < 0\) \textbf{方向翻转}。
+    \item 同向可加：\(a > b, c > d \implies a + c > b + d\)。
+    \item 同向同正可乘：\(a > b > 0, c > d > 0 \implies ac > bd\)。
+\end{itemize}
+\end{termbox}
+
+% 吸收手写笔记：倒数性质与作差法证明
+\begin{thinking}
+\textbf{高频易错：倒数性质与作差法}
+\begin{itemize}
+    \item 若 \(a > b, ab > 0\)，则 \(\frac{1}{a} < \frac{1}{b}\)（同号取倒数，方向反转）。
+    \item 比较大小（作差法）：证明 \(\frac{1+m}{3+m} > \frac{1}{3}\) (\(m>0\))。
+    作差：\(\frac{1+m}{3+m} - \frac{1}{3} = \frac{3+3m - (3+m)}{3(3+m)} = \frac{2m}{3(3+m)}\)。因为 \(m>0\)，所以差值 \(>0\)，得证。
+\end{itemize}
+\end{thinking}
+
+\subsection{绝对值的解法}
+
+\begin{termbox}[绝对值不等式的核心等价关系]
+\begin{itemize}
+    \item \(|x| < a \ (a > 0) \iff -a < x < a\)。
+    \item \(|x| > a \ (a > 0) \iff x < -a \text{ 或 } x > a\)。
+    \item \(|f(x)| > g(x) \iff f(x) < -g(x) \text{ 或 } f(x) > g(x)\)。
+\end{itemize}
+\end{termbox}
+
+% 吸收手写笔记：绝对值分类讨论实战
+\begin{thinking}
+\textbf{解法示例：解不等式 \(|2x-1| > x\)}\\
+利用等价转化，直接得 \(2x-1 > x\) 或 \(2x-1 < -x\)。
+解得 \(x > 1\) 或 \(x < \frac{1}{3}\)。\\
+（注意：如果是 \(|x-1| + |x+1| > a\) 的形式，通常用零点分段法或几何意义求解。）
+\end{thinking}
+
 \subsection{一元二次不等式的解法}
+
+解 \(ax^2 + bx + c > 0\)（\(a>0\)），利用“三个二次”联动（图象、方程、不等式）。
+
+% 吸收手写笔记：含参根的讨论
+\begin{thinking}
+\textbf{含参二次不等式（分类讨论）：}\\
+解关于 \(x\) 的不等式 \(x^2 - (a+1)x + a > 0\)。\\
+因式分解：\((x-a)(x-1) > 0\)。此时必须根据 \(a\) 与 \(1\) 的大小关系分类讨论：
+\begin{enumerate}
+    \item 若 \(a > 1\)：解集为 \((-\infty, 1) \cup (a, +\infty)\)。
+    \item 若 \(a = 1\)：解集为 \((-\infty, 1) \cup (1, +\infty)\)（即 \(x \neq 1\)）。
+    \item 若 \(a < 1\)：解集为 \((-\infty, a) \cup (1, +\infty)\)。
+\end{enumerate}
+\end{thinking}
+
 \subsection{均值不等式及其应用}
+
+\(a, b > 0\) 时，\(\frac{a+b}{2} \geq \sqrt{ab}\)（当且仅当 \(a=b\) 取等）。
+
+\begin{termbox}[“一正、二定、三相等”]
+1. \textbf{一正}：各项为正。\\
+2. \textbf{二定}：求和的最小值时积为定值；求积的最大值时和为定值。\\
+3. \textbf{三相等}：必须存在 \(a=b\) 取值。若取不到，改用单调性。
+\end{termbox}
+
+% 吸收手写笔记：各种变形技巧
+\begin{termbox}[基本不等式的高频变形技巧]
+\begin{enumerate}
+    \item \textbf{符号转化}：已知 \(x < 0\)，求 \(y = x + \frac{1}{x}\) 的最大值。\\
+    \textit{解}：\(y = -[(-x) + \frac{1}{-x}] \le -2\)，最大值为 \(-2\)（当 \(x=-1\) 取等）。
+    
+    \item \textbf{乘“1”法（凑齐次）}：已知 \(a+2b=1\) (\(a,b>0\))，求 \(\frac{1}{a} + \frac{1}{b}\) 的最小值。\\
+    \textit{解}：\((\frac{1}{a} + \frac{1}{b})(a+2b) = 3 + \frac{2b}{a} + \frac{a}{b} \ge 3 + 2\sqrt{2}\)。
+
+    \item \textbf{配凑法}：已知 \(x>0\)，求 \(y = \frac{x^2+2x+4}{x} = x + \frac{4}{x} + 2\) 的最小值。\\
+    \textit{解}：\(x + \frac{4}{x} \ge 4\)，故最小值为 6。
+
+    \item \textbf{取倒数}：已知 \(x>0\)，求 \(y = \frac{x}{x^2+2x+4}\) 的最大值。\\
+    \textit{解}：取倒数 \(\frac{1}{y} = \frac{x^2+2x+4}{x} = x + \frac{4}{x} + 2\)。由均值不等式，\(\frac{1}{y} \ge 6\)，故 \(y \le \frac{1}{6}\)。
+\end{enumerate}
+\end{termbox}
