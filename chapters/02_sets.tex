@@ -27,15 +27,39 @@
 对称性、传递性、可加性（\(a \pm c = b \pm c\)）、可乘性、可除性（\(c \neq 0\)）。
 \end{termbox}
 
+% 【官方内容补充】恒等式的概念
+\begin{termbox}[恒等式的严格界定]
+含有字母的等式，如果其中的字母取\textbf{任意实数}时等式都成立，则称其为\textbf{恒等式}，也称等式两边恒等。
+\begin{itemize}
+    \item 例如：\(a^2-b^2=(a+b)(a-b)\) 和 \((x+y)^2=x^2+2xy+y^2\) 都是恒等式。
+    \item 反例：\(3x-6=0\) 不是恒等式，它只有在 \(x=2\) 时才成立，这类等式称为\textbf{条件等式}（即方程）。
+\end{itemize}
+恒等式是进行代数变形（如因式分解、化简）的依据之一。
+\end{termbox}
+
 \begin{thinking}
 \textbf{整体代换（化归思想）}\\
 已知 \(f(x)=x^2+1\)，求 \(f(2x)\)。将 \(2x\) 视为整体代入：\(f(2x) = (2x)^2+1 = 4x^2+1\)。
 \end{thinking}
 
+% 【官方内容补充】十字相乘法
+\begin{termbox}[恒等式拓展与十字相乘法]
+基于恒等式 \((x+a)(x+b) = x^2 + (a+b)x + ab\)，我们可以对特定的二次三项式进行因式分解。
+给定式子 \(x^2 + Cx + D\)，如果能找到两个数 \(a\) 和 \(b\)，使得 \(D = ab\) 且 \(C = a+b\)，则 \(x^2 + Cx + D = (x+a)(x+b)\)。这种因式分解的方法称为\textbf{十字相乘法}。
+\textit{示例}：对于 \(x^2+5x+6\)，因为 \(2\times 3 = 6\) 且 \(2+3 = 5\)，所以 \(x^2+5x+6 = (x+2)(x+3)\)。
+\end{termbox}
+
 \subsection{一元二次方程的解集及韦达定理}
 
 \(ax^2 + bx + c = 0\)（\(a \neq 0\)），判别式 \(\Delta = b^2 - 4ac\)。
 \(\Delta > 0\) 两不等实根；\(\Delta = 0\) 两相等实根；\(\Delta < 0\) 无实根（解集为 \(\varnothing\)）。
+
+% 【官方内容补充】配方法与判别式的由来
+\begin{thinking}
+\textbf{为什么判别式能决定根的个数？（配方法）}\\
+将 \(ax^2 + bx + c = 0\) 两边同除以 \(a\)，并配方得：\(\left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}\)。
+因为等式左边完全平方式恒大于等于 \(0\)，所以方程是否有解，完全取决于等式右边分子 \(\Delta = b^2 - 4ac\) 的正负。这就从代数本质上解释了判别式的作用。
+\end{thinking}
 
 \textbf{韦达定理}：\(x_1 + x_2 = -\frac{b}{a}\)，\(x_1 x_2 = \frac{c}{a}\)。
 
@@ -59,15 +83,38 @@
 \end{itemize}
 \end{termbox}
 
+% 【官方内容补充】实数比较与作差法
+\begin{termbox}[比较实数大小的基本原理（作差法）]
+对于任意两个实数 \(a, b\)：
+\(a - b > 0 \iff a > b\)；\\
+\(a - b = 0 \iff a = b\)；\\
+\(a - b < 0 \iff a < b\)。
+\end{termbox}
+
 % 吸收手写笔记：倒数性质与作差法证明
 \begin{thinking}
 \textbf{高频易错：倒数性质与作差法}
 \begin{itemize}
     \item 若 \(a > b, ab > 0\)，则 \(\frac{1}{a} < \frac{1}{b}\)（同号取倒数，方向反转）。
-    \item 比较大小（作差法）：证明 \(\frac{1+m}{3+m} > \frac{1}{3}\) (\(m>0\))。
+    \item 比较大小（作差法应用）：证明 \(\frac{1+m}{3+m} > \frac{1}{3}\) (\(m>0\))。
     作差：\(\frac{1+m}{3+m} - \frac{1}{3} = \frac{3+3m - (3+m)}{3(3+m)} = \frac{2m}{3(3+m)}\)。因为 \(m>0\)，所以差值 \(>0\)，得证。
 \end{itemize}
 \end{thinking}
+
+% 【官方内容补充】不等式性质的推论与证明方法
+\begin{termbox}[不等式的常用推论与证明方法]
+\textbf{常用推论}：
+\begin{itemize}
+    \item \textbf{移项法则}：\(a + b > c \implies a > c - b\)。
+    \item \textbf{乘方与开方}：若 \(a > b > 0\)，则 \(a^n > b^n\)（\(n \in \mathbb{N}, n>1\)），且 \(\sqrt{a} > \sqrt{b}\)。
+\end{itemize}
+\textbf{证明方法}：
+\begin{itemize}
+    \item \textbf{综合法}：由已知条件出发，逐步推导（由因导果）。
+    \item \textbf{分析法}：从需证的结论出发，寻找使其成立的充分条件（执果索因）。
+    \item \textbf{反证法}：假设结论不成立，推出矛盾。
+\end{itemize}
+\end{termbox}
 
 \subsection{绝对值的解法}
 
@@ -78,6 +125,14 @@
     \item \(|f(x)| > g(x) \iff f(x) < -g(x) \text{ 或 } f(x) > g(x)\)。
 \end{itemize}
 \end{termbox}
+
+% 【官方内容补充】绝对值几何意义
+\begin{thinking}
+\textbf{绝对值的几何意义（数轴距离）}\\
+\(|x|\) 表示数轴上点 \(x\) 到原点的距离。\\
+\(|x-a|\) 表示数轴上点 \(x\) 到点 \(a\) 的距离。\\
+因此，不等式 \(|x-a| < b\) (\(b>0\)) 的几何意义是：数轴上到点 \(a\) 的距离小于 \(b\) 的所有点。这种视角对于求解复杂绝对值不等式极其高效。
+\end{thinking}
 
 % 吸收手写笔记：绝对值分类讨论实战
 \begin{thinking}
@@ -90,6 +145,15 @@
 \subsection{一元二次不等式的解法}
 
 解 \(ax^2 + bx + c > 0\)（\(a>0\)），利用“三个二次”联动（图象、方程、不等式）。
+
+% 【官方内容补充】因式分解法与配方法
+\begin{thinking}
+\textbf{一元二次不等式的两种核心解法}
+\begin{itemize}
+    \item \textbf{因式分解法}：如果不等式能化为 \((x-x_1)(x-x_2) < 0\)（设 \(x_1 < x_2\)），根据“两数相乘小于0，异号”，解集直接为 \(x_1 < x < x_2\)。
+    \item \textbf{配方法（通用法）}：将 \(ax^2+bx+c\) 配方为 \(a(x-h)^2 + k\) 的形式，然后根据平方的非负性直接开方求解。
+\end{itemize}
+\end{thinking}
 
 % 吸收手写笔记：含参根的讨论
 \begin{thinking}
@@ -111,6 +175,16 @@
 1. \textbf{一正}：各项为正。\\
 2. \textbf{二定}：求和的最小值时积为定值；求积的最大值时和为定值。\\
 3. \textbf{三相等}：必须存在 \(a=b\) 取值。若取不到，改用单调性。
+\end{termbox}
+
+% 【官方内容补充】均值不等式的几何意义与最值结论
+\begin{termbox}[几何意义与极值结论]
+\textbf{几何意义}：在直角三角形中，斜边上的中线（算术平均）不小于斜边上的高（几何平均）；或所有周长一定的矩形中，正方形的面积最大。\\
+\textbf{极值结论}：
+\begin{itemize}
+    \item 当两个正数的\textbf{积为常数}时，它们的\textbf{和有最小值}；
+    \item 当两个正数的\textbf{和为常数}时，它们的\textbf{积有最大值}。
+\end{itemize}
 \end{termbox}
 
 % 吸收手写笔记：各种变形技巧
